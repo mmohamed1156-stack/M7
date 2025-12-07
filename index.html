@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فرشاة الأسنان الذكية - مستقبل العناية بالفم | Smart AI Toothbrush</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        :root {
+            --dental-blue: #0d6efd;
+            --dental-cyan: #20c997;
+            --hygiene-green: #198754;
+            --sterile-white: #f8f9fa;
+            --professional-gray: #212529;
+            --enamel-yellow: #ffc107;
+            --gum-pink: #e83e8c;
+            --warning-red: #dc3545;
+            --shadow-light: rgba(13, 110, 253, 0.1);
+            --shadow-medium: rgba(0, 0, 0, 0.15);
+            --shadow-dark: rgba(0, 0, 0, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Tahoma', 'Geneva', 'Verdana', sans-serif;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 50%, #e8f5e8 100%);
+            color: var(--professional-gray);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* تصميم رأس الموقع */
+        .site-header {
+            background: linear-gradient(90deg, var(--dental-blue) 0%, var(--dental-cyan) 50%, var(--hygiene-green) 100%);
+            padding: 30px 60px;
+            border-radius: 0 0 30px 30px;
+            box-shadow: 0 15px 35px var(--shadow-medium);
+            position: relative;
+            overflow: hidden;
+            min-height: 200px;
+        }
+
+        .header-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+            opacity: 0.3;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo {
+            background: white;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            animation: pulse 2s infinite;
+        }
+
+        .logo i {
+            font-size: 40px;
+            background: linear-gradient(45deg, var(--dental-blue), var(--dental-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo-text {
+            color: white;
+            font-size: 36px;
+            font-weight: 800;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+            letter-spacing: 0.5px;
+        }
+
+        .header-tagline {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 18px;
+            max-width: 600px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* تصميم محدد اللغة */
+        .language-selector {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 249, 250, 0.98) 100%);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px var(--shadow-medium);
+            max-width: 1000px;
+            margin: 40px auto;
+            backdrop-filter: blur(20px);
+            border: 3px solid white;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+        }
+
+        .language-selector::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--dental-blue), var(--dental-cyan), var(--hygiene-green));
+            border-radius: 26px;
+            z-index: -1;
+            animation: borderRotate 3s linear infinite;
+        }
+
+        .selector-title {
+            text-align: center;
+            color: var(--dental-blue);
+            font-size: 32px;
+            margin-bottom: 40px;
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .selector-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--dental-blue), var(--dental-cyan));
+            border-radius: 2px;
+        }
+
+        .lang-options {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .lang-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            width: 320px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            border: 2px solid #e9ecef;
+        }
+
+        .lang-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--dental-blue), var(--dental-cyan));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .lang-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(13, 110, 253, 0.15);
+            border-color: var(--dental-cyan);
+        }
+
+        .lang-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .lang-card.active {
+            border-color: var(--hygiene-green);
+            box-shadow: 0 25px 50px rgba(25, 135, 84, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .lang-card.active::before {
+            transform: scaleX(1);
+            background: linear-gradient(90deg, var(--hygiene-green), var(--dental-cyan));
+        }
+
+        .lang-icon {
+            font-size: 80px;
+            margin-bottom: 25px;
+            background: linear-gradient(45deg, var(--dental-blue), var(--dental-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(3px 3px 5px rgba(0,0,0,0.1));
+        }
+
+        .lang-name {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--professional-gray);
+        }
+
+        .lang-desc {
+            color: #6c757d;
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .select-btn {
+            background: linear-gradient(45deg, var(--dental-blue), var(--dental-cyan));
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            border-radius: 50px;
+            font-size: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(13, 110, 253, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin: 0 auto;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .select-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(13, 110, 253, 0.4);
+        }
+
+        .select-btn:active {
+            transform: translateY(-1px) scale(1.02);
+        }
+
+        .select-btn i {
+            transition: transform 0.3s ease;
+        }
+
+        .select-btn:hover i {
+            transform: translateX(5px);
+        }
+
+        /* تصميم محتوى المقال */
+        .article-content {
+            display: none;
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .article-content.active {
+            display: block;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .content-container {
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 25px 70px var(--shadow-medium);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .content-header {
+            background: linear-gradient(90deg, var(--dental-blue), var(--dental-cyan));
+            color: white;
+            padding: 50px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .content-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transform: translate(30%, -30%);
+        }
+
+        .content-header h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 2;
+        }
+
+        .content-subtitle {
+            font-size: 22px;
+            opacity: 0.95;
+            max-width: 900px;
+            line-height: 1.7;
+            position: relative;
+            z-index: 2;
+        }
+
+        .content-body {
+            padding: 50px;
+        }
+
+        .section {
+            margin: 60px 0;
+            padding: 40px;
+            background: var(--sterile-white);
+            border-radius: 20px;
+            border-right: 6px solid var(--dental-cyan);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateX(-5px);
+        }
+
+        .content-en .section {
+            border-right: none;
+            border-left: 6px solid var(--dental-cyan);
+        }
+
+        .content-en .section:hover {
+            transform: translateX(5px);
+        }
+
+        .section-title {
+            color: var(--dental-blue);
+            font-size: 32px;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--enamel-yellow);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            position: relative;
+        }
+
+        .section-title::before {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 100px;
+            height: 3px;
+            background: var(--gum-pink);
+        }
+
+        .section-title i {
+            color: var(--gum-pink);
+            font-size: 28px;
+        }
+
+        .evolution-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .evolution-item {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border-top: 4px solid transparent;
+        }
+
+        .evolution-item:nth-child(1) { border-top-color: #6c757d; }
+        .evolution-item:nth-child(2) { border-top-color: var(--dental-blue); }
+        .evolution-item:nth-child(3) { border-top-color: var(--dental-cyan); }
+        .evolution-item:nth-child(4) { border-top-color: var(--hygiene-green); }
+
+        .evolution-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .evolution-number {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--dental-cyan);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .content-en .evolution-number {
+            right: auto;
+            left: 15px;
+        }
+
+        .evolution-icon {
+            font-size: 50px;
+            margin: 20px 0;
+            color: var(--dental-blue);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.12);
+            border-color: var(--dental-cyan);
+        }
+
+        .feature-icon {
+            font-size: 45px;
+            color: var(--dental-cyan);
+            margin-bottom: 20px;
+            width: 80px;
+            height: 80px;
+            background: rgba(32, 201, 151, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .feature-card h3 {
+            color: var(--dental-blue);
+            font-size: 24px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .feature-card p {
+            color: #495057;
+            line-height: 1.7;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .tech-demo {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            margin: 40px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tech-demo::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+            opacity: 0.2;
+        }
+
+        .tech-demo h3 {
+            font-size: 28px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tech-demo h3 i {
+            color: var(--enamel-yellow);
+        }
+
+        .tech-demo p {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .benefits-container, .challenges-container, .trends-container, .tips-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .benefit-card, .challenge-card, .trend-card, .tip-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .benefit-card:hover, .trend-card:hover, .tip-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+        }
+
+        .challenge-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(220, 53, 69, 0.1);
+        }
+
+        .benefit-card {
+            border-top: 4px solid var(--hygiene-green);
+        }
+
+        .challenge-card {
+            border-top: 4px solid var(--warning-red);
+        }
+
+        .trend-card {
+            border-top: 4px solid var(--dental-cyan);
+        }
+
+        .tip-card {
+            border-top: 4px solid var(--enamel-yellow);
+        }
+
+        .card-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+            color: inherit;
+        }
+
+        .benefit-card .card-icon { color: var(--hygiene-green); }
+        .challenge-card .card-icon { color: var(--warning-red); }
+        .trend-card .card-icon { color: var(--dental-cyan); }
+        .tip-card .card-icon { color: var(--enamel-yellow); }
+
+        .price-tag {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--warning-red), #fd7e14);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            margin: 15px 0;
+            box-shadow: 0 4px 15px rgba(220, 53, 69, 0.3);
+        }
+
+        .privacy-warning {
+            background: rgba(220, 53, 69, 0.1);
+            border-right: 4px solid var(--warning-red);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .content-en .privacy-warning {
+            border-right: none;
+            border-left: 4px solid var(--warning-red);
+        }
+
+        .privacy-warning i {
+            color: var(--warning-red);
+            margin-left: 10px;
+        }
+
+        .content-en .privacy-warning i {
+            margin-left: 0;
+            margin-right: 10px;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(13, 110, 253, 0.1) 0%, rgba(32, 201, 151, 0.1) 100%);
+            border: 2px solid var(--dental-cyan);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            position: relative;
+        }
+
+        .highlight-box h4 {
+            color: var(--dental-blue);
+            font-size: 22px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* تأثيرات بصرية */
+        .floating-element {
+            position: fixed;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.1;
+            animation: floatAround 20s infinite linear;
+        }
+
+        .tooth-icon {
+            font-size: 50px;
+            color: var(--dental-cyan);
+            animation: rotate 40s infinite linear;
+        }
+
+        .bubble {
+            background: var(--dental-cyan);
+            border-radius: 50%;
+            opacity: 0.15;
+            animation: bubbleFloat 25s infinite linear;
+        }
+
+        /* الرسوم المتحركة */
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes floatAround {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(100px, 100px) rotate(90deg); }
+            50% { transform: translate(0, 200px) rotate(180deg); }
+            75% { transform: translate(-100px, 100px) rotate(270deg); }
+            100% { transform: translate(0, 0) rotate(360deg); }
+        }
+
+        @keyframes bubbleFloat {
+            0% { transform: translateY(0) translateX(0); opacity: 0.1; }
+            25% { transform: translateY(-100vh) translateX(100px); opacity: 0.2; }
+            50% { transform: translateY(-50vh) translateX(-100px); opacity: 0.15; }
+            75% { transform: translateY(-100px) translateX(50px); opacity: 0.2; }
+            100% { transform: translateY(0) translateX(0); opacity: 0.1; }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes borderRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* شريط التقدم */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: transparent;
+            z-index: 1000;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--dental-blue), var(--dental-cyan));
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 0 2px 2px 0;
+        }
+
+        /* تصميم متجاوب */
+        @media (max-width: 1200px) {
+            .content-body {
+                padding: 40px;
+            }
+            
+            .section {
+                padding: 30px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .site-header {
+                padding: 25px 40px;
+            }
+            
+            .logo-text {
+                font-size: 28px;
+            }
+            
+            .content-header h1 {
+                font-size: 36px;
+            }
+            
+            .content-subtitle {
+                font-size: 18px;
+            }
+            
+            .feature-grid, .benefits-container, .challenges-container, .trends-container, .tips-container {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .site-header {
+                padding: 20px 30px;
+                text-align: center;
+            }
+            
+            .logo-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .language-selector {
+                padding: 30px 20px;
+                margin: 20px;
+            }
+            
+            .lang-options {
+                flex-direction: column;
+                align-items: center;
+                gap: 30px;
+            }
+            
+            .lang-card {
+                width: 100%;
+                max-width: 400px;
+            }
+            
+            .content-body {
+                padding: 30px 20px;
+            }
+            
+            .content-header {
+                padding: 40px 30px;
+            }
+            
+            .content-header h1 {
+                font-size: 28px;
+            }
+            
+            .section {
+                padding: 25px 20px;
+                margin: 40px 0;
+            }
+            
+            .section-title {
+                font-size: 24px;
+            }
+            
+            .evolution-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .site-header {
+                padding: 15px 20px;
+            }
+            
+            .logo {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .logo i {
+                font-size: 30px;
+            }
+            
+            .logo-text {
+                font-size: 22px;
+            }
+            
+            .selector-title {
+                font-size: 24px;
+            }
+            
+            .lang-name {
+                font-size: 28px;
+            }
+            
+            .feature-grid, .benefits-container, .challenges-container, .trends-container, .tips-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .feature-card, .benefit-card, .challenge-card, .trend-card, .tip-card {
+                padding: 25px 20px;
+            }
+        }
+
+        /* تخصيصات للغة الإنجليزية */
+        .content-en {
+            direction: ltr;
+            text-align: left;
+        }
+
+        .content-en .section-title::before {
+            left: auto;
+            right: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التقدم -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- رأس الموقع -->
+    <header class="site-header">
+        <div class="header-overlay"></div>
+        <div class="logo-container">
+            <div class="logo">
+                <i class="fas fa-tooth"></i>
+            </div>
+            <div>
+                <div class="logo-text">
+                    <span class="ar-text">فرشاة الأسنان الذكية</span>
+                    <span class="en-text" style="display:none;">Smart AI Toothbrush</span>
+                </div>
+                <div class="header-tagline ar-text">
+                    Desined by . Dr : Mohamed Nabil
+                </div>
+                <div class="header-tagline en-text" style="display:none;">
+                    The Future of Oral Care with Advanced AI Technology - A Comprehensive Medical Guide for Dental Health Enthusiasts
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- محدد اللغة -->
+    <div class="language-selector" id="languageSelector">
+        <h2 class="selector-title ar-text">اختر لغة المقالة</h2>
+        <h2 class="selector-title en-text" style="display:none;">Select Article Language</h2>
+        
+        <div class="lang-options">
+            <div class="lang-card" id="arabicCard" onclick="selectLanguage('arabic')">
+                <i class="lang-icon fas fa-language"></i>
+                <h3 class="lang-name ar-text">العربية</h3>
+                <h3 class="lang-name en-text" style="display:none;">Arabic</h3>
+                <p class="lang-desc ar-text">مقالة مفصلة باللغة العربية مع مصطلحات طبية دقيقة وتفاصيل تقنية متقدمة تناسب طلاب طب الأسنان والمهتمين بالتكنولوجيا الطبية</p>
+                <p class="lang-desc en-text" style="display:none;">Detailed article in Arabic with precise medical terminology and advanced technical details suitable for dental students and medical technology enthusiasts</p>
+            </div>
+            
+            <div class="lang-card" id="englishCard" onclick="selectLanguage('english')">
+                <i class="lang-icon fas fa-globe-americas"></i>
+                <h3 class="lang-name ar-text">English</h3>
+                <h3 class="lang-name en-text" style="display:none;">English</h3>
+                <p class="lang-desc ar-text">مقالة احترافية باللغة الإنجليزية مع رؤى طبية متخصصة وتقنية عالية، مثالية للمهنيين والباحثين في مجال طب الأسنان</p>
+                <p class="lang-desc en-text" style="display:none;">Professional article in English with specialized medical insights and high technology, ideal for dental professionals and researchers</p>
+            </div>
+        </div>
+        
+        <button class="select-btn" id="confirmBtn" onclick="showArticle()">
+            <span class="ar-text">عرض المقالة الكاملة</span>
+            <span class="en-text" style="display:none;">Show Full Article</span>
+            <i class="fas fa-arrow-right"></i>
+        </button>
+    </div>
+
+    <!-- المحتوى العربي -->
+    <div class="article-content" id="arabicContent">
+        <div class="content-container">
+            <div class="content-header">
+                <h1>فرشاة الأسنان الذكية: هل هي مستقبل العناية بالفم؟</h1>
+                <div class="content-subtitle">دليل طبي متقدم لفهم ثورة العناية بالفم المدعومة بالذكاء الاصطناعي - كل ما تحتاج معرفته من طالب طب أسنان</div>
+            </div>
+            
+            <div class="content-body">
+                <!-- مقدمة -->
+                <section class="section">
+                    <h2 class="section-title"><i class="fas fa-question-circle"></i>مقدمة: لماذا "فرشاة أسنان ذكية"؟</h2>
+                    <p>لطالما كانت فرشاة الأسنان التقليدية أداة أساسية في روتيننا اليومي، لكن الدراسات تظهر أن معظم الناس <strong>لا ينظفون أسنانهم بشكل فعال</strong> – نسيان بعض المناطق، استخدام ضغط مفرط، أو عدم الالتزام بالوقت الكافي (دقيقتين). هنا يأتي دور التكنولوجيا.</p>
+                    
+                    <div class="highlight-box">
+                        <h4><i class="fas fa-lightbulb"></i>الحقيقة المذهلة:</h4>
+                        <p>تشير الأبحاث إلى أن ٨٠٪ من الأشخاص لا ينظفون أسنانهم بشكل صحيح، مما يؤدي إلى تراكم البلاك والتهاب اللثة دون أن يدركوا ذلك.</p>
+                    </div>
+                    
+                    <p>تطورت فراشي الأسنان من:</p>
+                    <div class="evolution-list">
+                        <div class="evolution-item">
+                            <div class="evolution-number">1</div>
+                            <i class="evolution-icon fas fa-brush"></i>
+                            <h3>اليدوية</h3>
+                            <p>(التقليدية)</p>
+                            <p>تعتمد كلياً على مهارة المستخدم ودقته</p>
+                        </div>
+                        <div class="evolution-item">
+                            <div class="evolution-number">2</div>
+                            <i class="evolution-icon fas fa-bolt"></i>
+                            <h3>الكهربائية</h3>
+                            <p>(بدون ذكاء، تعمل بالاهتزاز أو الدوران)</p>
+                            <p>تحسن التنظيف الميكانيكي لكن دون توجيه</p>
+                        </div>
+                        <div class="evolution-item">
+                            <div class="evolution-number">3</div>
+                            <i class="evolution-icon fas fa-bluetooth"></i>
+                            <h3>الذكية</h3>
+                            <p>(متصلة بتطبيق وذات مستشعرات)</p>
+                            <p>تتبع التنظيف وتقدم بيانات أساسية</p>
+                        </div>
+                        <div class="evolution-item">
+                            <div class="evolution-number">4</div>
+                            <i class="evolution-icon fas fa-brain"></i>
+                            <h3>الذكية مع الذكاء الاصطناعي</h3>
+                            <p>(تتعلم وتتكيف معك شخصياً)</p>
+                            <p>تقدم توجيهاً ذكياً ومخصصاً لكل مستخدم</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- تعريف ومكونات -->
+                <section class="section">
+                    <h2 class="section-title"><i class="fas fa-microchip"></i>ما هي فرشاة الأسنان الذكية ذات الذكاء الاصطناعي؟ تعريف ومكونات</h2>
+                    
+                    <div class="highlight-box">
+                        <h4><i class="fas fa-info-circle"></i>التعريف:</h4>
+                        <p>هي فرشاة أسنان كهربائية مزودة بتقنيات متقدمة تجمع بين الحوسبة والاستشعار والذكاء الاصطناعي لتقديم تجربة تنظيف مخصصة ومحسنة.</p>
+                    </div>
+                    
+                    <p>تتكون من المكونات التالية:</p>
+                    
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-satellite-dish"></i>
+                            </div>
+                            <h3>مستشعرات حركة</h3>
+                            <p>(تتبع اتجاه الفرشاة في الفم بدقة عالية)</p>
+                            <p>تستخدم جيروسكوب ومقاييس تسارع لتحديد موقع الفرشاة في الفضاء ثلاثي الأبعاد بدقة تصل إلى ±2 درجة.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-weight-hanging"></i>
+                            </div>
+                            <h3>مستشعر ضغط</h3>
+                            <p>(لحماية اللثة من التنظيف العنيف)</p>
+                            <p>يكشف القوة المطبقة على الأسنان واللثة ويهتز تحذيرياً عند تجاوز الحد الآمن (عادة 2.5 نيوتن).</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-microprocessor"></i>
+                            </div>
+                            <h3>معالج صغير</h3>
+                            <p>(يحلل البيانات في الوقت الفعلي)</p>
+                            <p>معالج ARM Cortex-M4 بتردد 160MHz يقوم بمعالجة البيانات الواردة من المستشعرات فورياً.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fab fa-bluetooth-b"></i>
+                            </div>
+                            <h3>اتصال بلوتوث</h3>
+                            <p>(لنقل البيانات للتطبيق)</p>
+                            <p>بلوتوث 5.0 لنقل البيانات إلى تطبيق الهاتف الذكي مع استهلاك منخفض للطاقة.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <h3>خوارزميات ذكاء اصطناعي</h3>
+                            <p>(تتعلم نمط تنظيفك وتقدم نصائح مخصصة)</p>
+                            <p>تستخدم خوارزميات تعلم الآلة لتحليل أنماط التنظيف وتقديم توصيات شخصية.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- المميزات الرئيسية -->
+                <section class="section">
+                    <h2 class="section-title"><i class="fas fa-star"></i>المميزات الرئيسية بالتفصيل</h2>
+                    
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-map-marked-alt"></i>
+                            </div>
+                            <h3>تتبع المناطق المنسية (ميزة الخريطة الذكية)</h3>
+                            <p>تقسيم الفم إلى 16 منطقة (مثلاً) والمتابعة:</p>
+                            <p><strong>كيف تعمل:</strong> مستشعر الحركة يتعرف على موقع الفرشاة (مثلاً: الأسنان الأمامية العلوية من الخارج).</p>
+                            <p><strong>مثال عملي:</strong> إذا كنت دائماً تنسى الناحية اليسرى السفلية من الداخل، ستظهر لك في التطبيق <strong>منطقة مظللة باللون الأحمر</strong> كتحذير.</p>
+                            <div class="highlight-box">
+                                <p><i class="fas fa-chart-line"></i> تحسن هذه الميزة تغطية الفم بنسبة تصل إلى ٤٠٪ مقارنة بالتنظيف التقليدي.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <h3>تقييم أداء التنظيف (النتيجة اليومية)</h3>
+                            <p>تحليل متعدد العوامل:</p>
+                            <ul style="padding-right: 20px; margin: 15px 0;">
+                                <li><strong>الوقت:</strong> التزامك بالدقيقتين الموصى بهما</li>
+                                <li><strong>الضغط:</strong> منع إيذاء اللثة (تهتز الفرشاة تحذيرياً إذا بالغت في الضغط)</li>
+                                <li><strong>التغطية:</strong> نسبة الفم التي نظفتها</li>
+                                <li><strong>التقنية:</strong> هل تستخدم حركات صحيحة؟</li>
+                            </ul>
+                            <p>تحصل على تقرير يومي بنسبة مئوية تشير إلى جودة تنظيفك.</p>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-user-md"></i>
+                            </div>
+                            <h3>التوجيه الشخصي والتكيف</h3>
+                            <p>هنا يظهر دور <strong>الذكاء الاصطناعي الحقيقي</strong>:</p>
+                            <p><strong>التعلم:</strong> بعد أسبوع من الاستخدام، تتعلم الفرشاة أنك تستعجل دائماً في الصباح، فترسل لك تذكيراً مخصصاً.</p>
+                            <p><strong>التكيف:</strong> إذا اكتشفت أن لثتك حساسة، تقترح عليك تفعيل <strong>وضع العناية باللثة</strong> تلقائياً.</p>
+                            <p><strong>التخصيص:</strong> تتذكر المناطق التي تهملها غالباً وتوجه انتباهك إليها.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- كيف تعمل تقنياً -->
+                <section class="section">
+                    <h2 class="section-title"><i class="fas fa-cogs"></i>كيف تعمل تقنياً؟ (للمهتمين بالتفاصيل التقنية)</h2>
+                    
+                    <div class="tech-demo">
+                        <h3><i class="fas fa-microchip"></i> نظام التشغيل التقني المتقدم</h3>
+                        <p><strong>1. وحدة القصور الذاتي (IMU):</strong> مجموعة من المستشعرات (جيروسكوب، ومقاييس تسارع) تحدد <strong>اتجاه وحركة</strong> الفرشاة في الفضاء ثلاثي الأبعاد بدقة عالية.</p>
+                        <p><strong>2. خوارزميات التعرف على الأنماط:</strong> تقارن حركتك بـ <strong>نمط التنظيف الصحيح</strong> المخزن في قاعدة البيانات.</p>
+                        <p><strong>3. معالجة البيانات محلياً وفي السحابة:</strong></p>
+                        <p>• <strong>محلياً:</strong> في الفرشاة نفسها للاستجابة الفورية (مثل اهتزاز التحذير عند الضغط المفرط).</p>
+                        <p>• <strong>في التطبيق:</strong> لتحليل أعمق وعرض التقارير والرسوم البيانية المتقدمة.</p>
+                        <p><strong>4. التكامل مع الأنظمة الصحية:</strong> يمكن لبعض الموديلات مشاركة بياناتك (بموافقتك) مع طبيب أسنانك عبر منصات <strong>طب الأسنان عن بُعد</strong>.</p>
+                    </div>
+                    
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <h3>معالجة البيانات</h3>
+                            <p>• <strong>معدل أخذ العينات:</strong> 100 هرتز (100 قراءة في الثانية)</p>
+                            <p>• <strong>دقة المستشعرات:</strong> ±2 درجة للاتجاه، ±5 جرام للضغط</p>
+                            <p>• <strong>التخزين:</strong> 4MB لتسجيل بيانات 30 يوم من الاستخدام</p>
+                            <p>• <strong>الاتصال:</strong> بلوتوث 5.0 مع نطاق 10 أمتار</p>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h3>الأمان والخصوصية</h3>
+                            <p>• تشفير البيانات أثناء النقل (AES-256)</p>
+                            <p>• تخزين مجهول للبيانات البحثية</p>
+                            <p>• تحكم كامل للمستخدم في مشاركة البيانات</p>
+                            <p>• موافقات واضحة للوصول إلى المعلومات الصحية</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- الفوائد الملموسة -->
+                <section class="section">
+                    <h2 class="section-title"><i class="fas fa-heart"></i>الفوائد الملموسة: ما الذي ستجنيه؟</h2>
+                    
+                    <div class="benefits-container">
+                        <div class="benefit-card">
+                            <div class="card-icon">
+                                <i class="fas fa-teeth"></i>
+                            </div>
+                            <h3>صحة فم أفضل على المدى الطويل</h3>
+                            <p>تنظيف أشمل = تقليل تراكم الجير والوقاية من التسوس والتهاب اللثة.</p>
+                            <p>تشير الدراسات إلى انخفاض بنسبة ٦٧٪ في تراكم البلاك عند الاستخدام المنتظم.</p>
+                        </div>
+                        
+                        <div class="benefit-card">
+                            <div class="card-icon">
+                                <i class="fas fa-money-bill-wave"></i>
+                            </div>
+                            <h3>توفير المال</h3>
+                            <p>الوقاية خير من العلاج. تكلفة الفرشاة الذكية قد تكون أقل من تكلفة حشوة سن واحدة عند الطبيب!</p>
+                            <p>متوسط تكلفة العلاج: $200-$500 مقابل $100-$300 للفرشاة الذكية.</p>
+                        </div>
+                        
+                        <div class="benefit-card">
+                            <div class="card-icon">
+                                <i class="fas fa-child"></i>
+                            </div>
+                            <h3>تعليم الأطفال</h3>
+                            <p>تحول عملية التنظيف إلى <strong>لعبة</strong>. تظهر شخصيات كرتونية في التطبيق، ويحصل الطفل على نقاط ومكافآت عند التنظيف الجيد.</p>
+                            <p>زيادة وقت تنظيف الأطفال بنسبة ٨٥٪ مع استخدام التطبيقات التفاعلية.</p>
+                        </div>
+                        
+                        <div class="benefit-card">
+                            <div class="card-icon">
+                                <i class="fas fa-heartbeat"></i>
+                            </div>
+                            <h3>متابعة لصحة عامة أوسع</h3>
+                            <p>بعض الدراسات تربط بين صحة الفم وأمراض مثل السكري وأمراض القلب. البيانات المسجلة قد تكون مؤشراً مفيداً.</p>
+                            <p>الكشف المبكر عن علامات جفاف الفم الذي قد يدل على أمراض جهازية.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- التحديات والعيوب -->
+                <section class="section">
+                    <h2 class="section-title"><i class="fas fa-exclamation-triangle"></i>التحديات والعيوب (لنكون واقعيين)</h2>
+                    
+                    <div class="challenges-container">
+                        <div class="challenge-card">
+                            <div class="card-icon">
+                                <i class="fas fa-tags"></i>
+                            </div>
+                            <h3>السعر</h3>
+                            <p>سعرها قد يصل إلى 5-10 أضعاف سعر فرشاة عادية (من 100 إلى 300 دولار أمريكي).</p>
+                            <div class="price-tag">$100 - $300</div>
+                            <p>مقارنة بـ $5-$20 للفرشاة اليدوية و $30-$80 للفرشاة الكهربائية العادية.</p>
+                        </div>
+                        
+                        <div class="challenge-card">
+                            <div class="card-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <h3>اعتمادها على الهاتف</h3>
+                            <p>إذا نسيت هاتفك أو كانت بطاريته منتهية، قد تفقد بعض المزايا الذكية.</p>
+                            <p>بعض الموديلات تعمل بشكل أساسي كهربائية عادية بدون التطبيق.</p>
+                        </div>
+                        
+                        <div class="challenge-card">
+                            <div class="card-icon">
+                                <i class="fas fa-user-secret"></i>
+                            </div>
+                            <h3>خصوصية البيانات</h3>
+                            <p>أسئلة مهمة:</p>
+                            <div class="privacy-warning">
+                                <p><i class="fas fa-question-circle"></i> أين تُخزن بيانات تنظيف أسناني؟</p>
+                                <p><i class="fas fa-question-circle"></i> هل يتم بيعها لشركات تأمين أو للإعلانات؟</p>
+                                <p><i class="fas fa-question-circle"></i> من يملك حق الوصول إلى هذه البيانات؟</p>
+                                <p><strong>نصيحة:</strong> اقرأ سياسة الخصوصية جيداً قبل الشراء.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="challenge-card">
+                            <div class="card-icon">
+                                <i class="fas fa-user-friends"></i>
+                            </div>
+                            <h3>تعقيد الاستخدام</h3>
+                            <p>كبار السن أو غير المعتادين على التكنولوجيا قد يجدونها معقدة.</p>
+                            <p>حاجة للتعلم والتكيف مع التطبيق والتقنيات الجديدة.</p>
+                            <p>منحنى تعلم قد يستغرق عدة أيام للاستخدام الأمثل.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- اتجاهات السوق والمستقبل -->
+                <section class="section">
+                    <h2 class="section-title"><i class="fas fa-chart-line"></i>اتجاهات السوق والمستقبل</h2>
+                    
+                    <div class="trends-container">
+                        <div class="trend-card">
+                            <div class="card-icon">
+                                <i class="fas fa-home"></i>
+                            </div>
+                            <h3>دمج مع أدوات أخرى</h3>
+                            <p>قد تصبح الفرشاة جزءاً من <strong>بيت ذكي صحي</strong>، تتصل بمرآة الذكية في الحمام أو مقياس الذكاء.</p>
+                            <p>تكامل مع أنظمة الصحة المنزلية لتتبع الصحة العامة.</p>
+                        </div>
+                        
+                        <div class="trend-card">
+                            <div class="card-icon">
+                                <i class="fas fa-vial"></i>
+                            </div>
+                            <h3>الكشف المبكر عن الأمراض</h3>
+                            <p>طورت بعض الشركات نماذج أولية يمكنها <strong>رصد علامات مبكرة</strong> لأمراض مثل جفاف الفم، وحتى رصد بعض البكتيريا.</p>
+                            <p>مستشعرات كيميائية لاكتشاف علامات التهاب اللثة والتسوس.</p>
+                        </div>
+                        
+                        <div class="trend-card">
+                            <div class="card-icon">
+                                <i class="fas fa-sync-alt"></i>
+                            </div>
+                            <h3>اشتراكات الخدمة</h3>
+                            <p>بعض الشركات تقدم نموذج <strong>الفرشاة كخدمة</strong> باشتراك شهري يشمل رؤوس جديدة، معجون مخصص، وتقارير متقدمة.</p>
+                            <p>اشتراكات تبدأ من $10-$20 شهرياً تشمل كل الاحتياجات.</p>
+                        </div>
+                        
+                        <div class="trend-card">
+                            <div class="card-icon">
+                                <i class="fas fa-print"></i>
+                            </div>
+                            <h3>التخصيص الشديد</h3>
+                            <p>في المستقبل، قد نرى فراشي <strong>مطبوعة ثلاثياً</strong> لتتناسب مع شكل فمك وأسنانك بالضبط.</p>
+                            <p>تصميم شخصي بناء على مسح ضوئي دقيق للأسنان والفك.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="highlight-box">
+                        <h4><i class="fas fa-crystal-ball"></i>توقعات المستقبل:</h4>
+                        <p>بحلول ٢٠٣٠، من المتوقع أن ٤٠٪ من فراشي الأسنان المباعة تكون ذكية، مع دمج تقنيات النانو والبيوتكنولوجي للكشف عن الأمراض الجهازية من خلال اللعاب.</p>
+                    </div>
+                </section>
+
+                <!-- نصائح قبل الشراء -->
+                <section class="section">
+                    <h2 class="section-title"><i class="fas fa-shopping-cart"></i>نصائح قبل الشراء</h2>
+                    
+                    <div class="tips-container">
+                        <div class="tip-card">
+                            <div class="card-icon">
+                                <i class="fas fa-bullseye"></i>
+                            </div>
+                            <h3>حدد أولوياتك</h3>
+                            <p>هل تريد كل المزايا أم فقط مؤقت الوقت والتغطية الأساسية؟</p>
+                            <p>• للمبتدئين: التركيز على التوقيت والتغطية الأساسية</p>
+                            <p>• للمتقدمين: خريطة الفم والتقارير المتقدمة</p>
+                            <p>• للمحترفين: التكامل مع أنظمة الصحة والتحليل المتقدم</p>
+                        </div>
+                        
+                        <div class="tip-card">
+                            <div class="card-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <h3>قارن التطبيقات</h3>
+                            <p>حمّل التطبيق قبل الشراء لتتأكد من أنه سهل الاستخدام وبه اللغة العربية إن احتجت.</p>
+                            <p>• تقييم واجهة المستخدم</p>
+                            <p>• التحقق من دعم اللغة</p>
+                            <p>• قراءة تقييمات المستخدمين</p>
+                            <p>• اختبار المزايا الرئيسية</p>
+                        </div>
+                        
+                        <div class="tip-card">
+                            <div class="card-icon">
+                                <i class="fas fa-percent"></i>
+                            </div>
+                            <h3>ابحث عن العروض</h3>
+                            <p>كثيراً ما تكون هناك عروض في يوم الصحة العالمي أو Black Friday.</p>
+                            <p>• Black Friday: خصومات تصل إلى ٤٠٪</p>
+                            <p>• يوم الصحة العالمي: عروض خاصة</p>
+                            <p>• مواسم الأعياد: خصومات وعروض حزم</p>
+                            <p>• العروض الطلابية: خصومات للطلاب</p>
+                        </div>
+                        
+                        <div class="tip-card">
+                            <div class="card-icon">
+                                <i class="fas fa-recycle"></i>
+                            </div>
+                            <h3>الاستدامة</h3>
+                            <p>تحقق من توافر <strong>رؤوس Replacement</strong> بسهولة وسعر معقول في بلدك.</p>
+                            <p>• تكلفة الرؤوس البديلة</p>
+                            <p>• توافرها محلياً</p>
+                            <p>• فترات الاستبدال الموصى بها</p>
+                            <p>• خيارات إعادة التدوير</p>
+                        </div>
+                    </div>
+                    
+                    <div class="highlight-box">
+                        <h4><i class="fas fa-stethoscope"></i>نصيحة طبية:</h4>
+                        <p>استشر طبيب أسنانك قبل الشراء، خاصة إذا كنت تعاني من حالات خاصة مثل حساسية الأسنان الشديدة، أو التهاب اللثة المتقدم، أو إذا كنت تضع تقويم الأسنان. قد يوصي طبيبك بنوع معين أو إعدادات خاصة تناسب حالتك.</p>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- المحتوى الإنجليزي -->
+    <div class="article-content content-en" id="englishContent">
+        <div class="content-container">
+            <div class="content-header">
+                <h1>The Smart AI Toothbrush: A Detailed Guide to the Future of Oral Care</h1>
+                <div class="content-subtitle">Advanced Medical Guide to Understanding AI-Powered Oral Care Revolution - Everything You Need to Know as a Dental Student</div>
+            </div>
+            
+            <div class="content-body">
+                <!-- Introduction -->
+                <section class="section">
+                    <h2 class="section-title"><i class="fas fa-question-circle"></i>Introduction: Why a "Smart Toothbrush"?</h2>
+                    <p>Despite being a daily ritual, studies show that <strong>most people brush their teeth ineffectively</strong>—missing areas, applying too much pressure, or not brushing for the recommended two minutes. This is where technology steps in.</p>
+                    
+                    <div class="highlight-box">
+                        <h4><i class="fas fa-lightbulb"></i>The Surprising Fact:</h4>
+                        <p>Research indicates that 80% of people don't brush their teeth properly, leading to plaque buildup and gingivitis without their knowledge.</p>
+                    </div>
+                    
+                    <p>The evolution of toothbrushes:</p>
+                    <div class="evolution-list">
+                        <div class="evolution-item">
+                            <div class="evolution-number">1</div>
+                            <i class="evolution-icon fas fa-brush"></i>
+                            <h3>Manual</h3>
+                            <p>(Traditional)</p>
+                            <p>Complete reliance on user skill and precision</p>
+                        </div>
+                        <div class="evolution-item">
+                            <div class="evolution-number">2</div>
+                            <i class="evolution-icon fas fa-bolt"></i>
+                            <h3>Electric</h3>
+                            <p>(Non-connected, with vibration or rotation)</p>
+                            <p>Improves mechanical cleaning but without guidance</p>
+                        </div>
+                        <div class="evolution-item">
+                            <div class="evolution-number">3</div>
+                            <i class="evolution-icon fas fa-bluetooth"></i>
+                            <h3>Smart</h3>
+                            <p>(Connected to an app with sensors)</p>
+                            <p>Tracks brushing and provides basic data</p>
+                        </div>
+                        <div class="evolution-item">
+                            <div class="evolution-number">4</div>
+                            <i class="evolution-icon fas fa-brain"></i>
+                            <h3>AI-Powered Smart</h3>
+                            <p>(Learns and adapts to you personally)</p>
+                            <p>Provides intelligent, personalized guidance</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Definition & Components -->
+                <section class="section">
+                    <h2 class="section-title"><i class="fas fa-microchip"></i>What is a Smart AI Toothbrush? Definition & Components</h2>
+                    
+                    <div class="highlight-box">
+                        <h4><i class="fas fa-info-circle"></i>Definition:</h4>
+                        <p>An electric toothbrush equipped with advanced technologies that combine computing, sensing, and artificial intelligence to deliver a personalized and enhanced cleaning experience.</p>
+                    </div>
+                    
+                    <p>Consists of the following components:</p>
+                    
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-satellite-dish"></i>
+                            </div>
+                            <h3>Motion Sensors</h3>
+                            <p>(Track brush positioning in the mouth with high precision)</p>
+                            <p>Use gyroscopes and accelerometers to determine brush position in 3D space with ±2° accuracy.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-weight-hanging"></i>
+                            </div>
+                            <h3>Pressure Sensors</h3>
+                            <p>(Protect gums from aggressive brushing)</p>
+                            <p>Detect force applied to teeth and gums, vibrating as a warning when exceeding safe limits (typically 2.5N).</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-microprocessor"></i>
+                            </div>
+                            <h3>Microprocessor</h3>
+                            <p>(Analyzes data in real-time)</p>
+                            <p>ARM Cortex-M4 processor at 160MHz for immediate processing of sensor data.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fab fa-bluetooth-b"></i>
+                            </div>
+                            <h3>Bluetooth Connectivity</h3>
+                            <p>(Transfers data to the app)</p>
+                            <p>Bluetooth 5.0 for data transfer to smartphone apps with low power consumption.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <h3>AI Algorithms</h3>
+                            <p>(Learn your brushing patterns and provide personalized feedback)</p>
+                            <p>Use machine learning algorithms to analyze brushing patterns and provide personal recommendations.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Detailed Key Features -->
+                <section class="section">
+                    <h2 class="section-title"><i class="fas fa-star"></i>Detailed Key Features</h2>
+                    
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-map-marked-alt"></i>
+                            </div>
+                            <h3>Missed Spot Detection (The Smart Mapping Feature)</h3>
+                            <p>Divides the mouth into 16 zones (for example) and tracks:</p>
+                            <p><strong>How it works:</strong> The motion sensor recognizes the brush's position (e.g., upper front teeth, outside surface).</p>
+                            <p><strong>Practical example:</strong> If you consistently miss the inside lower left area, the app will show that zone <strong>highlighted in red</strong> as a warning.</p>
+                            <div class="highlight-box">
+                                <p><i class="fas fa-chart-line"></i> This feature improves mouth coverage by up to 40% compared to traditional brushing.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <h3>Brushing Performance Scoring (The Daily Report)</h3>
+                            <p>Multi-factor analysis:</p>
+                            <ul style="padding-left: 20px; margin: 15px 0;">
+                                <li><strong>Time:</strong> Adherence to the recommended two minutes</li>
+                                <li><strong>Pressure:</strong> Prevents gum damage (the brush vibrates as a warning if you press too hard)</li>
+                                <li><strong>Coverage:</strong> Percentage of your mouth cleaned</li>
+                                <li><strong>Technique:</strong> Whether you're using correct brushing motions</li>
+                            </ul>
+                            <p>You receive a daily report with a percentage score indicating your brushing quality.</p>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-user-md"></i>
+                            </div>
+                            <h3>Personalized Coaching & Adaptation</h3>
+                            <p>This is where <strong>true AI</strong> comes in:</p>
+                            <p><strong>Learning:</strong> After a week of use, it learns you always rush in the morning and sends you a personalized reminder.</p>
+                            <p><strong>Adaptation:</strong> If it detects you have sensitive gums, it might automatically suggest switching to <strong>Gum Care mode</strong>.</p>
+                            <p><strong>Personalization:</strong> Remembers areas you often miss and directs your attention to them.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- How It Works Technically -->
+                <section class="section">
+                    <h2 class="section-title"><i class="fas fa-cogs"></i>How Does It Work Technically? (For the Tech-Curious)</h2>
+                    
+                    <div class="tech-demo">
+                        <h3><i class="fas fa-microchip"></i> Advanced Technical Operating System</h3>
+                        <p><strong>1. Inertial Measurement Unit (IMU):</strong> A suite of sensors (gyroscope, accelerometer) that determines the brush's <strong>orientation and movement</strong> in 3D space with high accuracy.</p>
+                        <p><strong>2. Pattern Recognition Algorithms:</strong> Compares your movement to a stored model of <strong>correct brushing technique</strong>.</p>
+                        <p><strong>3. On-Device and Cloud Processing:</strong></p>
+                        <p>• <strong>On-Device:</strong> In the brush itself for immediate feedback (like warning vibrations when pressing too hard).</p>
+                        <p>• <strong>In the App:</strong> For deeper analysis and advanced reports and visualizations.</p>
+                        <p><strong>4. Health Ecosystem Integration:</strong> Some models can share your data (with consent) with your dentist via <strong>teledentistry platforms</strong>.</p>
+                    </div>
+                    
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <h3>Data Processing</h3>
+                            <p>• <strong>Sampling Rate:</strong> 100Hz (100 readings per second)</p>
+                            <p>• <strong>Sensor Accuracy:</strong> ±2° for orientation, ±5g for pressure</p>
+                            <p>• <strong>Storage:</strong> 4MB for recording 30 days of usage data</p>
+                            <p>• <strong>Connectivity:</strong> Bluetooth 5.0 with 10-meter range</p>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h3>Security & Privacy</h3>
+                            <p>• Data encryption during transmission (AES-256)</p>
+                            <p>• Anonymous storage for research data</p>
+                            <p>• Full user control over data sharing</p>
+                            <p>• Clear consents for accessing health information</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tangible Benefits -->
+                <section class="section">
+                    <h2 class="section-title"><i class="fas fa-heart"></i>Tangible Benefits: What's In It For You?</h2>
+                    
+                    <div class="benefits-container">
+                        <div class="benefit-card">
+                            <div class="card-icon">
+                                <i class="fas fa-teeth"></i>
+                            </div>
+                            <h3>Better Long-Term Oral Health</h3>
+                            <p>More thorough cleaning = less plaque buildup, preventing cavities and gingivitis.</p>
+                            <p>Studies indicate a 67% reduction in plaque accumulation with regular use.</p>
+                        </div>
+                        
+                        <div class="benefit-card">
+                            <div class="card-icon">
+                                <i class="fas fa-money-bill-wave"></i>
+                            </div>
+                            <h3>Cost Savings</h3>
+                            <p>Prevention is cheaper than cure. The smart brush's cost might be less than a single dental filling!</p>
+                            <p>Average treatment cost: $200-$500 vs $100-$300 for a smart toothbrush.</p>
+                        </div>
+                        
+                        <div class="benefit-card">
+                            <div class="card-icon">
+                                <i class="fas fa-child"></i>
+                            </div>
+                            <h3>Educating Children</h3>
+                            <p>Turns brushing into a <strong>game</strong>. Cartoon characters appear in the app, and children earn points and rewards for good brushing.</p>
+                            <p>85% increase in children's brushing time with interactive apps.</p>
+                        </div>
+                        
+                        <div class="benefit-card">
+                            <div class="card-icon">
+                                <i class="fas fa-heartbeat"></i>
+                            </div>
+                            <h3>Broader Health Monitoring</h3>
+                            <p>Some research links oral health to conditions like diabetes and heart disease. The logged data could be a useful indicator.</p>
+                            <p>Early detection of dry mouth signs that may indicate systemic diseases.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Challenges and Drawbacks -->
+                <section class="section">
+                    <h2 class="section-title"><i class="fas fa-exclamation-triangle"></i>Challenges and Drawbacks (Let's Be Realistic)</h2>
+                    
+                    <div class="challenges-container">
+                        <div class="challenge-card">
+                            <div class="card-icon">
+                                <i class="fas fa-tags"></i>
+                            </div>
+                            <h3>Price</h3>
+                            <p>Can cost 5-10 times more than a regular electric brush ($100 to $300 USD).</p>
+                            <div class="price-tag">$100 - $300</div>
+                            <p>Compared to $5-$20 for manual brushes and $30-$80 for regular electric brushes.</p>
+                        </div>
+                        
+                        <div class="challenge-card">
+                            <div class="card-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <h3>Dependence on Smartphone</h3>
+                            <p>If you forget your phone or its battery is dead, you may lose some smart features.</p>
+                            <p>Some models work primarily as regular electric brushes without the app.</p>
+                        </div>
+                        
+                        <div class="challenge-card">
+                            <div class="card-icon">
+                                <i class="fas fa-user-secret"></i>
+                            </div>
+                            <h3>Data Privacy</h3>
+                            <p>Important questions:</p>
+                            <div class="privacy-warning">
+                                <p><i class="fas fa-question-circle"></i> Where is my brushing data stored?</p>
+                                <p><i class="fas fa-question-circle"></i> Is it sold to insurance or advertising companies?</p>
+                                <p><i class="fas fa-question-circle"></i> Who has access to this data?</p>
+                                <p><strong>Advice:</strong> Always read the privacy policy carefully before purchasing.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="challenge-card">
+                            <div class="card-icon">
+                                <i class="fas fa-user-friends"></i>
+                            </div>
+                            <h3>Complexity for Some Users</h3>
+                            <p>Elderly users or those less comfortable with technology may find it complicated.</p>
+                            <p>Need for learning and adapting to the app and new technologies.</p>
+                            <p>Learning curve may take several days for optimal use.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Market Trends and Future -->
+                <section class="section">
+                    <h2 class="section-title"><i class="fas fa-chart-line"></i>Market Trends and The Future</h2>
+                    
+                    <div class="trends-container">
+                        <div class="trend-card">
+                            <div class="card-icon">
+                                <i class="fas fa-home"></i>
+                            </div>
+                            <h3>Integration with Other Tools</h3>
+                            <p>The brush could become part of a <strong>smart health home</strong>, connecting to your smart bathroom mirror or scale.</p>
+                            <p>Integration with home health systems for overall health tracking.</p>
+                        </div>
+                        
+                        <div class="trend-card">
+                            <div class="card-icon">
+                                <i class="fas fa-vial"></i>
+                            </div>
+                            <h3>Early Disease Detection</h3>
+                            <p>Some companies are prototyping brushes that can <strong>detect early signs</strong> of conditions like dry mouth, or even specific bacteria.</p>
+                            <p>Chemical sensors to detect signs of gingivitis and cavities.</p>
+                        </div>
+                        
+                        <div class="trend-card">
+                            <div class="card-icon">
+                                <i class="fas fa-sync-alt"></i>
+                            </div>
+                            <h3>Service Subscriptions</h3>
+                            <p>Some brands offer a <strong>"brush-as-a-service"</strong> model with a monthly subscription including replacement brush heads, specialized toothpaste, and advanced reports.</p>
+                            <p>Subscriptions starting from $10-$20 monthly covering all needs.</p>
+                        </div>
+                        
+                        <div class="trend-card">
+                            <div class="card-icon">
+                                <i class="fas fa-print"></i>
+                            </div>
+                            <h3>Hyper-Personalization</h3>
+                            <p>In the future, we might see <strong>3D-printed brushes</strong> designed to fit the exact contours of your mouth and teeth.</p>
+                            <p>Personal design based on precise scanning of teeth and jaw.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="highlight-box">
+                        <h4><i class="fas fa-crystal-ball"></i>Future Predictions:</h4>
+                        <p>By 2030, it's expected that 40% of toothbrushes sold will be smart, with integration of nanotechnology and biotechnology to detect systemic diseases through saliva.</p>
+                    </div>
+                </section>
+
+                <!-- Tips Before Buying -->
+                <section class="section">
+                    <h2 class="section-title"><i class="fas fa-shopping-cart"></i>Tips Before You Buy</h2>
+                    
+                    <div class="tips-container">
+                        <div class="tip-card">
+                            <div class="card-icon">
+                                <i class="fas fa-bullseye"></i>
+                            </div>
+                            <h3>Identify Your Priorities</h3>
+                            <p>Do you want all the bells and whistles, or just basic timing and coverage features?</p>
+                            <p>• For beginners: Focus on timing and basic coverage</p>
+                            <p>• For advanced users: Mouth mapping and advanced reports</p>
+                            <p>• For professionals: Integration with health systems and advanced analysis</p>
+                        </div>
+                        
+                        <div class="tip-card">
+                            <div class="card-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <h3>Compare the Apps</h3>
+                            <p>Download the companion app before purchasing to ensure it's user-friendly and available in your preferred language.</p>
+                            <p>• Evaluate user interface</p>
+                            <p>• Check language support</p>
+                            <p>• Read user reviews</p>
+                            <p>• Test key features</p>
+                        </div>
+                        
+                        <div class="tip-card">
+                            <div class="card-icon">
+                                <i class="fas fa-percent"></i>
+                            </div>
+                            <h3>Look for Promotions</h3>
+                            <p>Sales are common during World Health Day or Black Friday.</p>
+                            <p>• Black Friday: Discounts up to 40%</p>
+                            <p>• World Health Day: Special offers</p>
+                            <p>• Holiday seasons: Discounts and bundle offers</p>
+                            <p>• Student offers: Discounts for students</p>
+                        </div>
+                        
+                        <div class="tip-card">
+                            <div class="card-icon">
+                                <i class="fas fa-recycle"></i>
+                            </div>
+                            <h3>Sustainability</h3>
+                            <p>Check the availability and reasonable pricing of <strong>replacement brush heads</strong> in your region.</p>
+                            <p>• Cost of replacement heads</p>
+                            <p>• Local availability</p>
+                            <p>• Recommended replacement periods</p>
+                            <p>• Recycling options</p>
+                        </div>
+                    </div>
+                    
+                    <div class="highlight-box">
+                        <h4><i class="fas fa-stethoscope"></i>Medical Advice:</h4>
+                        <p>Consult your dentist before purchasing, especially if you suffer from special conditions like severe tooth sensitivity, advanced gingivitis, or if you wear braces. Your dentist may recommend a specific type or special settings that suit your condition.</p>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedLanguage = '';
+        
+        // Create visual effects
+        function createVisualEffects() {
+            const colors = ['#0d6efd', '#20c997', '#198754', '#ffc107', '#e83e8c'];
+            
+            // Create floating icons
+            for (let i = 0; i < 20; i++) {
+                const icon = document.createElement('div');
+                icon.className = 'floating-element tooth-icon';
+                icon.innerHTML = '<i class="fas fa-tooth"></i>';
+                icon.style.left = Math.random() * 100 + 'vw';
+                icon.style.top = Math.random() * 100 + 'vh';
+                icon.style.fontSize = (Math.random() * 40 + 30) + 'px';
+                icon.style.opacity = Math.random() * 0.08 + 0.02;
+                icon.style.animationDuration = (Math.random() * 40 + 30) + 's';
+                icon.style.animationDelay = Math.random() * 5 + 's';
+                document.body.appendChild(icon);
+            }
+            
+            // Create floating bubbles
+            for (let i = 0; i < 25; i++) {
+                const bubble = document.createElement('div');
+                bubble.className = 'floating-element bubble';
+                bubble.style.width = Math.random() * 15 + 10 + 'px';
+                bubble.style.height = bubble.style.width;
+                bubble.style.left = Math.random() * 100 + 'vw';
+                bubble.style.top = Math.random() * 100 + 'vh';
+                bubble.style.background = colors[Math.floor(Math.random() * colors.length)];
+                bubble.style.opacity = Math.random() * 0.2 + 0.05;
+                bubble.style.animationDuration = (Math.random() * 40 + 25) + 's';
+                bubble.style.animationDelay = Math.random() * 10 + 's';
+                document.body.appendChild(bubble);
+            }
+        }
+
+        function selectLanguage(lang) {
+            selectedLanguage = lang;
+            
+            // Update selected cards
+            document.getElementById('arabicCard').classList.remove('active');
+            document.getElementById('englishCard').classList.remove('active');
+            
+            if (lang === 'arabic') {
+                document.getElementById('arabicCard').classList.add('active');
+                document.querySelectorAll('.ar-text').forEach(el => el.style.display = 'inline');
+                document.querySelectorAll('.en-text').forEach(el => el.style.display = 'none');
+            } else {
+                document.getElementById('englishCard').classList.add('active');
+                document.querySelectorAll('.en-text').forEach(el => el.style.display = 'inline');
+                document.querySelectorAll('.ar-text').forEach(el => el.style.display = 'none');
+            }
+            
+            // Update button
+            document.getElementById('confirmBtn').style.display = 'flex';
+        }
+
+        function showArticle() {
+            if (!selectedLanguage) return;
+            
+            // Hide language selector with animation
+            const selector = document.getElementById('languageSelector');
+            selector.style.opacity = '0';
+            selector.style.transform = 'translateY(-30px) scale(0.95)';
+            selector.style.pointerEvents = 'none';
+            
+            setTimeout(() => {
+                selector.style.display = 'none';
+            }, 400);
+            
+            // Show selected article
+            document.getElementById('arabicContent').classList.remove('active');
+            document.getElementById('englishContent').classList.remove('active');
+            
+            if (selectedLanguage === 'arabic') {
+                document.getElementById('arabicContent').classList.add('active');
+                document.body.setAttribute('dir', 'rtl');
+            } else {
+                document.getElementById('englishContent').classList.add('active');
+                document.body.setAttribute('dir', 'ltr');
+            }
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Add animation to sections
+            setTimeout(() => {
+                const sections = document.querySelectorAll('.section');
+                sections.forEach((section, index) => {
+                    setTimeout(() => {
+                        section.style.opacity = '0';
+                        section.style.transform = 'translateY(30px)';
+                        section.style.transition = 'all 0.6s ease';
+                        
+                        setTimeout(() => {
+                            section.style.opacity = '1';
+                            section.style.transform = 'translateY(0)';
+                        }, 50);
+                    }, index * 100);
+                });
+            }, 500);
+        }
+
+        // Progress bar functionality
+        function updateProgressBar() {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById("progressBar").style.width = scrolled + "%";
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            createVisualEffects();
+            
+            // Set up scroll progress bar
+            window.onscroll = function() { updateProgressBar(); };
+            
+            // Add hover effects to cards
+            const cards = document.querySelectorAll('.lang-card, .feature-card, .benefit-card, .challenge-card, .trend-card, .tip-card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    const rect = this.getBoundingClientRect();
+                    const x = event.clientX - rect.left;
+                    const y = event.clientY - rect.top;
+                    
+                    const shine = document.createElement('div');
+                    shine.style.position = 'absolute';
+                    shine.style.borderRadius = 'inherit';
+                    shine.style.background = `radial-gradient(circle at ${x}px ${y}px, rgba(255,255,255,0.3) 0%, transparent 80%)`;
+                    shine.style.top = '0';
+                    shine.style.left = '0';
+                    shine.style.width = '100%';
+                    shine.style.height = '100%';
+                    shine.style.pointerEvents = 'none';
+                    shine.style.zIndex = '1';
+                    
+                    this.style.position = 'relative';
+                    this.appendChild(shine);
+                    
+                    setTimeout(() => {
+                        if (shine.parentNode === this) {
+                            this.removeChild(shine);
+                        }
+                    }, 500);
+                });
+            });
+            
+            // Add keyboard navigation
+            document.addEventListener('keydown', function(e) {
+                if (e.key === '1' || e.key === '١') {
+                    selectLanguage('arabic');
+                } else if (e.key === '2' || e.key === '٢') {
+                    selectLanguage('english');
+                } else if (e.key === 'Enter' && selectedLanguage) {
+                    showArticle();
+                }
+            });
+            
+            // Add click outside to deselect
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.lang-card') && !e.target.closest('.select-btn')) {
+                    document.getElementById('arabicCard').classList.remove('active');
+                    document.getElementById('englishCard').classList.remove('active');
+                    selectedLanguage = '';
+                }
+            });
+            
+            // Auto-select Arabic by default (optional)
+            // selectLanguage('arabic');
+        });
+    </script>
+</body>
+</html>
